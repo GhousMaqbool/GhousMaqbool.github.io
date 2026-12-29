@@ -192,16 +192,6 @@
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
   /* Cursor glow */
   #glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,179,64,.09),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
-  /* Toolkit horizontal accordion (desktop) */
-  @media(min-width:900px){
-    .skills-grid{display:flex;gap:14px;align-items:stretch}
-    .skill-card{flex:0 0 76px;min-height:430px;overflow:hidden;cursor:pointer;position:relative;transition:flex .65s cubic-bezier(.22,1,.36,1),border-color .3s ease}
-    .skill-card.active{flex:1 1 auto;border-color:rgba(255,179,64,.6)}
-    .skill-card:not(.active) .count,.skill-card:not(.active) ul,.skill-card:not(.active) .tiles{opacity:0;visibility:hidden}
-    .skill-card .count,.skill-card ul,.skill-card .tiles{transition:opacity .4s ease .15s}
-    .skill-card:not(.active) h3{writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;margin:0}
-    .skill-card.active h3{white-space:normal}
-  }
   /* Project card premium hover */
   .project{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
   .project:hover{border-color:rgba(255,179,64,.65);box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,179,64,.15)}
@@ -219,6 +209,29 @@
   /* Section reveal refinement */
   .reveal{transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
   @media(prefers-reduced-motion:reduce){.photo-wrap::before,.photo-wrap::after,.float-badge{animation:none}#glow{display:none}}
+
+  /* ===== Skills: animated grid (replaces accordion) ===== */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .skill-card{position:relative;overflow:hidden;opacity:0;transform:translateY(36px) scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .3s ease}
+  .skill-card.in-view{opacity:1;transform:none}
+  .skill-card:nth-child(2){transition-delay:.08s}.skill-card:nth-child(3){transition-delay:.16s}
+  .skill-card:nth-child(4){transition-delay:.08s}.skill-card:nth-child(5){transition-delay:.16s}.skill-card:nth-child(6){transition-delay:.24s}
+  .skill-card::before{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,179,64,.14),transparent);transform:skewX(-18deg);transition:left .8s ease;pointer-events:none}
+  .skill-card:hover{transform:translateY(-8px);border-color:rgba(255,179,64,.65);box-shadow:0 24px 48px rgba(0,0,0,.45)}
+  .skill-card:hover::before{left:130%}
+  .skill-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);margin:16px 0 4px;overflow:hidden}
+  .skill-bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#ffb340,#ffd27a);background-size:200% 100%;transition:width 1.4s cubic-bezier(.22,1,.36,1) .25s;animation:barShine 2.6s linear infinite}
+  .skill-card.in-view .skill-bar span{width:var(--level)}
+  @keyframes barShine{to{background-position:200% 0}}
+  .skill-level{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+  .skill-level b{color:var(--accent)}
+  .skill-card .tile{opacity:0;transform:translateY(12px) scale(.9);transition:all .45s cubic-bezier(.34,1.56,.64,1)}
+  .skill-card.in-view .tile{opacity:1;transform:none}
+  .skill-card.in-view .tile:nth-child(2){transition-delay:.35s}.skill-card.in-view .tile:nth-child(3){transition-delay:.45s}
+  .skill-card.in-view .tile:nth-child(4){transition-delay:.55s}.skill-card.in-view .tile:nth-child(5){transition-delay:.65s}
+  .skill-card.in-view .tile:nth-child(6){transition-delay:.75s}
+  .skill-card .tile:hover{transform:translateY(-4px) scale(1.06);border-color:var(--accent)}
+  @media(prefers-reduced-motion:reduce){.skill-card,.skill-card .tile{opacity:1;transform:none;transition:none}.skill-bar span{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -297,21 +310,27 @@
     <div class="skills-grid">
       <div class="skill-card"><span class="count">Mobile · 4 Technologies</span><h3>📱 Mobile Development</h3>
         <ul><li>Cross-platform apps from one codebase</li><li>Real-time data with Cloud Firestore</li><li>Secure sign-in with Firebase Auth</li></ul>
+        <div class="skill-level"><span>Proficiency</span><b>90%</b></div><div class="skill-bar" style="--level:90%"><span></span></div>
         <div class="tiles"><span class="tile"><i>Fl</i>Flutter</span><span class="tile"><i>Da</i>Dart</span><span class="tile"><i>Fa</i>Firebase Auth</span><span class="tile"><i>Fs</i>Firestore</span></div></div>
       <div class="skill-card"><span class="count">Frontend · 7 Technologies</span><h3>🌐 Frontend Development</h3>
         <ul><li>Component-based React interfaces</li><li>Predictable state with Redux Toolkit</li><li>Responsive layouts for every screen</li></ul>
+        <div class="skill-level"><span>Proficiency</span><b>85%</b></div><div class="skill-bar" style="--level:85%"><span></span></div>
         <div class="tiles"><span class="tile"><i>Re</i>React</span><span class="tile"><i>Rt</i>Redux Toolkit</span><span class="tile"><i>Js</i>JavaScript</span><span class="tile"><i>H5</i>HTML5</span><span class="tile"><i>C3</i>CSS3</span><span class="tile"><i>Bs</i>Bootstrap</span></div></div>
       <div class="skill-card"><span class="count">Backend · 6 Technologies</span><h3>⚙️ Backend &amp; APIs</h3>
         <ul><li>REST API design with Django &amp; DRF</li><li>JWT authentication &amp; permissions</li><li>Node.js services for web clients</li></ul>
+        <div class="skill-level"><span>Proficiency</span><b>82%</b></div><div class="skill-bar" style="--level:82%"><span></span></div>
         <div class="tiles"><span class="tile"><i>Dj</i>Django</span><span class="tile"><i>Dr</i>DRF</span><span class="tile"><i>No</i>Node.js</span><span class="tile"><i>Ex</i>Express</span><span class="tile"><i>Jw</i>JWT</span><span class="tile"><i>Api</i>REST APIs</span></div></div>
       <div class="skill-card"><span class="count">Python · 6 Technologies</span><h3>🐍 Python &amp; Data</h3>
         <ul><li>OOP application design in Python</li><li>Dashboards with Streamlit &amp; Plotly</li><li>Tested code — 280 tests on one project</li></ul>
+        <div class="skill-level"><span>Proficiency</span><b>88%</b></div><div class="skill-bar" style="--level:88%"><span></span></div>
         <div class="tiles"><span class="tile"><i>Py</i>Python</span><span class="tile"><i>St</i>Streamlit</span><span class="tile"><i>Pd</i>Pandas</span><span class="tile"><i>Pl</i>Plotly</span><span class="tile"><i>Pt</i>Pytest</span><span class="tile"><i>Rl</i>ReportLab</span></div></div>
       <div class="skill-card"><span class="count">Databases · 5 Technologies</span><h3>🗄️ Databases</h3>
         <ul><li>Document data with MongoDB &amp; Firestore</li><li>Relational storage with SQLite</li><li>JSON persistence for desktop tools</li></ul>
+        <div class="skill-level"><span>Proficiency</span><b>80%</b></div><div class="skill-bar" style="--level:80%"><span></span></div>
         <div class="tiles"><span class="tile"><i>Mg</i>MongoDB</span><span class="tile"><i>Mo</i>Mongoose</span><span class="tile"><i>Sq</i>SQLite</span><span class="tile"><i>Fs</i>Firestore</span><span class="tile"><i>Js</i>JSON</span></div></div>
       <div class="skill-card"><span class="count">Tools · 6 Technologies</span><h3>🛠️ Tools &amp; Cloud</h3>
         <ul><li>Git-based version control &amp; GitHub</li><li>Deployed live on GitHub Pages</li><li>Learning Azure &amp; AWS cloud</li></ul>
+        <div class="skill-level"><span>Proficiency</span><b>78%</b></div><div class="skill-bar" style="--level:78%"><span></span></div>
         <div class="tiles"><span class="tile"><i>Gi</i>Git</span><span class="tile"><i>Gh</i>GitHub</span><span class="tile"><i>Vs</i>VS Code</span><span class="tile"><i>Fb</i>Firebase</span><span class="tile"><i>Az</i>Azure</span><span class="tile"><i>Aw</i>AWS</span></div></div>
     </div>
   </div>
@@ -600,10 +619,6 @@
   var glow=document.getElementById('glow'),gx=innerWidth/2,gy=innerHeight/3,tx=gx,ty=gy;
   addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;});
   (function loop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;if(glow){glow.style.left=gx+'px';glow.style.top=gy+'px';}requestAnimationFrame(loop);})();
-  // Toolkit accordion: hover/click expands
-  var cards=[].slice.call(document.querySelectorAll('.skill-card'));
-  function activate(c){cards.forEach(function(x){x.classList.toggle('active',x===c);});}
-  if(cards.length){activate(cards[0]);cards.forEach(function(c){c.addEventListener('mouseenter',function(){activate(c);});c.addEventListener('click',function(){activate(c);});});}
   // Dock active state + scroll progress ring
   var links=[].slice.call(document.querySelectorAll('.dock a'));
   var secs=['top','about','skills','projects','contact'].map(function(id){return document.getElementById(id);}).filter(Boolean);
@@ -616,6 +631,16 @@
     if(toTop)toTop.style.setProperty('--prog',(h>0?(scrollY/h*100):0)+'%');
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+
+<script>
+(function(){
+  var cards=document.querySelectorAll('.skill-card');
+  if(!('IntersectionObserver' in window)){cards.forEach(function(c){c.classList.add('in-view');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}});},{threshold:.18});
+  cards.forEach(function(c){io.observe(c);});
+  setTimeout(function(){cards.forEach(function(c){c.classList.add('in-view');});},3500);
 })();
 </script>
 </body>
