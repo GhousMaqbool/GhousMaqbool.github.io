@@ -8,8 +8,8 @@
 <link rel="icon" href="https://avatars.githubusercontent.com/u/222593103?v=4">
 <style>
   :root{
-    --bg:#0b1020; --bg2:#111830; --card:#151d38; --card2:#1a2447;
-    --text:#eef1ff; --muted:#a7b0d0; --accent:#5b8cff; --accent2:#8b5cf6; --teal:#2dd4bf;
+    --bg:#07131f; --bg2:#0b1d2e; --card:#0e2236; --card2:#122a42;
+    --text:#f4f1ea; --muted:#9db2c3; --accent:#ffb340; --accent2:#f59e0b; --teal:#ffb340;
     --border:rgba(255,255,255,.09); --radius:18px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -18,7 +18,7 @@
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-  header{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  header{position:sticky;top:0;z-index:50;background:rgba(7,19,31,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
   nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
   .logo{font-weight:800;font-size:1.15rem;color:var(--text)}
   .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -172,9 +172,56 @@
   .project ul{list-style:none;margin:14px 0 4px}
   .project li{color:var(--muted);font-size:.9rem;padding-left:20px;position:relative;margin-bottom:5px}
   .project li::before{content:'✓';position:absolute;left:1px;color:var(--teal);font-weight:800}
+
+  /* ===== Advanced animation layer (reference-inspired) ===== */
+  body{background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:26px 26px}
+  h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;letter-spacing:-.02em}
+  h2 .grad{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent)}
+  .btn{border-radius:999px;transition:transform .2s ease,box-shadow .2s ease}
+  .btn-primary{color:#231600;background:linear-gradient(90deg,#ffb340,#f59e0b)}
+  .btn-primary:hover{opacity:1;transform:translateY(-3px);box-shadow:0 14px 34px rgba(255,179,64,.35)}
+  .btn-ghost:hover{transform:translateY(-3px)}
+  /* Arch portrait + orbit rings + floating badges */
+  .photo-wrap{position:relative;display:inline-block;padding:26px}
+  .photo-wrap::before,.photo-wrap::after{content:'';position:absolute;inset:0;border:1px dashed rgba(255,179,64,.35);border-radius:50%;animation:spinSlow 46s linear infinite}
+  .photo-wrap::after{inset:-22px;border-color:rgba(255,255,255,.12);animation-duration:70s;animation-direction:reverse}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .photo{border-radius:999px 999px 26px 26px;aspect-ratio:4/5;width:min(270px,70vw);position:relative;z-index:2}
+  .float-badge{position:absolute;z-index:3;background:rgba(11,29,46,.92);border:1px solid rgba(255,179,64,.45);color:var(--text);font-size:.8rem;font-weight:700;padding:7px 13px;border-radius:999px;backdrop-filter:blur(6px);box-shadow:0 12px 30px rgba(0,0,0,.4);animation:floaty 5s ease-in-out infinite;white-space:nowrap}
+  .fb1{top:34px;left:-8px}.fb2{top:46%;right:-16px;animation-delay:1.2s}.fb3{bottom:30px;left:-2px;animation-delay:2.1s;color:#231600;background:linear-gradient(90deg,#ffb340,#f59e0b);border-color:transparent}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+  /* Cursor glow */
+  #glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,179,64,.09),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
+  /* Toolkit horizontal accordion (desktop) */
+  @media(min-width:900px){
+    .skills-grid{display:flex;gap:14px;align-items:stretch}
+    .skill-card{flex:0 0 76px;min-height:430px;overflow:hidden;cursor:pointer;position:relative;transition:flex .65s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+    .skill-card.active{flex:1 1 auto;border-color:rgba(255,179,64,.6)}
+    .skill-card:not(.active) .count,.skill-card:not(.active) ul,.skill-card:not(.active) .tiles{opacity:0;visibility:hidden}
+    .skill-card .count,.skill-card ul,.skill-card .tiles{transition:opacity .4s ease .15s}
+    .skill-card:not(.active) h3{writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;margin:0}
+    .skill-card.active h3{white-space:normal}
+  }
+  /* Project card premium hover */
+  .project{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+  .project:hover{border-color:rgba(255,179,64,.65);box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,179,64,.15)}
+  .project .icon{transition:all .3s ease}
+  .project:hover .icon{background:linear-gradient(135deg,#ffb340,#f59e0b);transform:rotate(-6deg) scale(1.08)}
+  /* Bottom dock navigation */
+  .dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95;display:flex;gap:6px;padding:8px;border-radius:999px;background:rgba(11,29,46,.82);border:1px solid var(--border);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .dock a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font-size:1.15rem;color:var(--muted);transition:all .25s ease}
+  .dock a:hover{text-decoration:none;color:var(--text);transform:translateY(-3px)}
+  .dock a.active{background:linear-gradient(135deg,#ffb340,#f59e0b);color:#231600}
+  body{padding-bottom:86px}
+  /* Scroll progress ring on back-to-top */
+  #toTop{background:conic-gradient(#ffb340 var(--prog,0%),rgba(255,255,255,.14) 0);color:#231600;border:none}
+  #toTop span{display:grid;place-items:center;width:38px;height:38px;margin:5px;border-radius:50%;background:#0b1d2e;color:var(--accent)}
+  /* Section reveal refinement */
+  .reveal{transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+  @media(prefers-reduced-motion:reduce){.photo-wrap::before,.photo-wrap::after,.float-badge{animation:none}#glow{display:none}}
 </style>
 </head>
-<body>
+<body id="top">
 
 <header>
   <div class="wrap">
@@ -214,7 +261,7 @@
         </div>
       </div>
       <div class="photo-card">
-        <img class="photo" id="profile-photo" src="https://avatars.githubusercontent.com/u/222593103?v=4" alt="Muhammad Ghous">
+        <div class="photo-wrap"><span class="float-badge fb1">📱 Flutter Developer</span><span class="float-badge fb2">⚙️ Django Backend</span><span class="float-badge fb3">✓ Open to Work</span><img class="photo" id="profile-photo" src="https://avatars.githubusercontent.com/u/222593103?v=4" alt="Muhammad Ghous"></div>
         <p class="photo-caption">Software Engineering Student · Flutter Developer</p>
       </div>
     </div>
@@ -460,7 +507,7 @@
 </script>
 
 <div class="toast" id="toast"></div>
-<button id="toTop" aria-label="Back to top">↑</button>
+<button id="toTop" aria-label="Back to top"><span>↑</span></button>
 <script>
   // Typing effect
   (function(){
@@ -536,6 +583,40 @@
       form.reset();
     });
   })();
+</script>
+
+<div id="glow"></div>
+<nav class="dock" aria-label="Quick navigation">
+  <a href="#top" data-sec="top" title="Home">⌂</a>
+  <a href="#about" data-sec="about" title="About">◉</a>
+  <a href="#skills" data-sec="skills" title="Toolkit">▦</a>
+  <a href="#projects" data-sec="projects" title="Projects">▣</a>
+  <a href="#contact" data-sec="contact" title="Contact">✉</a>
+</nav>
+
+<script>
+(function(){
+  // Cursor glow follows mouse smoothly
+  var glow=document.getElementById('glow'),gx=innerWidth/2,gy=innerHeight/3,tx=gx,ty=gy;
+  addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;});
+  (function loop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;if(glow){glow.style.left=gx+'px';glow.style.top=gy+'px';}requestAnimationFrame(loop);})();
+  // Toolkit accordion: hover/click expands
+  var cards=[].slice.call(document.querySelectorAll('.skill-card'));
+  function activate(c){cards.forEach(function(x){x.classList.toggle('active',x===c);});}
+  if(cards.length){activate(cards[0]);cards.forEach(function(c){c.addEventListener('mouseenter',function(){activate(c);});c.addEventListener('click',function(){activate(c);});});}
+  // Dock active state + scroll progress ring
+  var links=[].slice.call(document.querySelectorAll('.dock a'));
+  var secs=['top','about','skills','projects','contact'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var toTop=document.getElementById('toTop');
+  function onScroll(){
+    var y=scrollY+innerHeight*.4,current='top';
+    secs.forEach(function(sec){if(sec.offsetTop<=y)current=sec.id;});
+    links.forEach(function(a){a.classList.toggle('active',a.dataset.sec===current);});
+    var h=document.documentElement.scrollHeight-innerHeight;
+    if(toTop)toTop.style.setProperty('--prog',(h>0?(scrollY/h*100):0)+'%');
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
 </script>
 </body>
 </html>
