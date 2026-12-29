@@ -406,6 +406,7 @@
 <section id="contact" class="alt">
   <div class="wrap">
     <div class="contact-box reveal">
+      <span class="sec-label">06 · Contact</span>
       <h2>Let's <span class="grad">Connect</span></h2>
       <div class="contact-grid">
         <div class="contact-info">
@@ -476,6 +477,7 @@
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
     },{threshold:.12});
     targets.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ targets.forEach(function(el){ el.classList.add('visible'); }); },2500);
   })();
   // Animated counters
   (function(){
